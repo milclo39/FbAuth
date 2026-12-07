@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ETO LINK 2248</title>
+  <title>Neucitra</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <div class="brand"><span>ETO</span> LINK <b>2248</b></div>
       <div class="top-actions">
-        <button id="help" class="icon-button" aria-label="遊び方を見る">?</button>
-        <button id="mute" class="icon-button" aria-label="音楽をミュート">♫</button>
+        <button id="help" class="icon-button" aria-label="遊び方を見る" aria-haspopup="dialog">?</button>
+        <button id="mute" class="icon-button" aria-label="BGMと効果音をミュート">♫</button>
         <button id="restart" class="icon-button" aria-label="最初から遊ぶ">↻</button>
       </div>
     </header>
@@ -32,47 +31,47 @@
 
       <div class="game-sidebar">
         <section class="status" aria-label="ゲーム情報">
-          <div class="stat-card score-card">
-            <div class="score-main"><span>スコア</span><strong id="score">0</strong></div>
-            <div id="preview" class="preview" hidden aria-live="polite"></div>
+          <div class="score-row">
+            <div class="stat-card score-card"><span>スコア</span><strong id="score">0</strong></div>
+            <button id="swap" class="swap-button" aria-label="位置交換（残り1回）" aria-pressed="false" title="位置交換（残り1回）">
+              <img src="eto/swap.png" alt="" draggable="false">
+              <span id="swap-count" aria-hidden="true">1</span>
+            </button>
           </div>
-          <div class="stat-card stage-card">
-            <span>最高パネル</span><strong id="highest">32</strong><small id="lap">1周目・巳</small>
+          <div class="panel-row">
+            <div class="stat-card preview-card">
+              <span>合体予告</span>
+              <div class="preview-slot" aria-live="polite">
+                <div id="preview" class="preview" hidden></div>
+              </div>
+            </div>
+            <div class="stat-card stage-card">
+              <span class="stage-label">最高パネル</span>
+              <span class="stage-crown" aria-hidden="true">👑</span>
+              <img id="highest" class="stage-icon" src="eto/6.png" alt="巳">
+            </div>
           </div>
-        </section>
-
-        <section class="controls">
-          <button id="swap" class="tool-button" aria-pressed="false">
-            <span class="tool-icon">⇄</span>
-            <span><b>位置交換</b><small id="swap-count">あと 1 回</small></span>
-          </button>
-          <p>同じパネルを2枚つなぐと、同じ段階か1段階上を順番につなげられます。</p>
-        </section>
-
-        <section class="legend" aria-label="干支の対応表">
-          <span>十二支は2048の次に子へ戻ります</span>
-          <div id="legend-items" class="legend-items"></div>
         </section>
       </div>
     </div>
 
     <audio id="bgm" src="eto.mp3" loop preload="auto"></audio>
 
-    <section id="help-popup" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <div class="modal-card tutorial-card">
-        <button class="modal-close" data-close="help-popup" aria-label="閉じる">×</button>
-        <h2 id="help-title">How to Play <span>遊び方</span></h2>
-        <div class="tutorial-list">
+    <dialog id="help-popup" class="modal-card tutorial-card" aria-labelledby="help-title">
+        <form method="dialog"><button class="modal-close" aria-label="閉じる">×</button></form>
+        <h2 id="help-title">遊び方</h2>
+        <div class="tutorial-list" tabindex="0" aria-label="遊び方の説明">
           <article><h3>同じパネルをつなげよう！</h3><div class="equation"><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="0"></span><b>→</b><span class="mini-tile" data-exp="1"></span></div></article>
           <article><h3>同じパネルのあと、1段階上にもつながるよ！</h3><div class="equation"><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="1"></span><b>→</b><span class="mini-tile" data-exp="2"></span></div></article>
           <article><h3>合計が次の段階を超えると、さらに段階アップ！</h3><div class="equation"><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="0"></span><b>＋</b><span class="mini-tile" data-exp="1"></span><b>→</b><span class="mini-tile" data-exp="3"></span></div></article>
-          <article><h3>亥（2048）の次は、子（1）につながるよ！</h3><div class="equation"><span class="mini-tile" data-exp="11"></span><b>＋</b><span class="mini-tile" data-exp="11"></span><b>→</b><span class="mini-tile" data-exp="12"></span></div></article>
+          <article><h3>十二支は2048の次に子へ戻ります</h3><div class="equation"><span class="mini-tile" data-exp="11"></span><b>＋</b><span class="mini-tile" data-exp="11"></span><b>→</b><span class="mini-tile" data-exp="12"></span></div><div id="legend-items" class="legend-items" aria-label="干支の対応表"></div></article>
           <article><h3>斜めにもつなげられるよ。たくさんつないで高得点をねらおう！</h3><p>指やマウスで、となり合うパネルをなぞってね。</p></article>
+          <article><h3><img class="help-swap-icon" src="eto/swap.png" alt="">位置交換</h3><p>スコア横のボタンを押してから、入れ替えたいパネルを2枚選びます。もう一度ボタンを押すとキャンセルできます。使えるのは1回で、最高段階を更新すると回復します。</p></article>
+          <article><h3>✦ レアキャラで得点アップ</h3><p>対応する干支が出るときに6%の確率でレアキャラになります。普段の干支と同じ段階としてつなげられます。合体にレアを1枚使うと得点は2倍、2枚なら3倍、3枚なら4倍になります。</p></article>
           <article><h3>ネコはつなげない特別パネル</h3><p>2周目から現れ、となりのパネルが消えると一緒に消えます。＋や＋＋のネコは、近くでパネルが消えると耐久が1つ減ります。盤面の種類が広がるとネコは一掃されます。</p></article>
         </div>
-        <button class="modal-primary" data-close="help-popup">わかった！</button>
-      </div>
-    </section>
+        <form method="dialog"><button class="modal-primary">わかった！</button></form>
+    </dialog>
 
     <section id="record-popup" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="record-title">
       <div class="modal-card record-card">
